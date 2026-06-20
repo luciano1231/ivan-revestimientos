@@ -1,0 +1,12 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large PDF & source docs
+catalgo 12-1.pdf
+Requerimientos.docx
+Ejemplo gustos.png
+
+# Local server / environment logs
+*.log

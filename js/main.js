@@ -19,10 +19,20 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleNavbarScroll, { passive: true });
   handleNavbarScroll();
 
-  /* ─── HERO LOAD ANIMATION ────────────────────── */
+  /* ─── HERO LOAD ANIMATION & SLIDESHOW ────────── */
   const hero = document.getElementById('hero');
   if (hero) {
     setTimeout(() => hero.classList.add('loaded'), 100);
+  }
+
+  const slides = document.querySelectorAll('.hero-slide');
+  if (slides.length > 1) {
+    let currentSlide = 0;
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 6000); // Cambia cada 6 segundos
   }
 
   /* ─── MOBILE MENU ─────────────────────────────── */
@@ -185,12 +195,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ─── PARALLAX HERO ──────────────────────────── */
-  const heroBgImg = document.querySelector('.hero-bg img');
-  if (heroBgImg) {
+  const heroSlideshow = document.querySelector('.hero-slideshow');
+  if (heroSlideshow) {
     window.addEventListener('scroll', () => {
       const scrolled = window.scrollY;
       if (scrolled < window.innerHeight) {
-        heroBgImg.style.transform = `scale(1) translateY(${scrolled * 0.25}px)`;
+        heroSlideshow.style.transform = `translateY(${scrolled * 0.25}px)`;
       }
     }, { passive: true });
   }
